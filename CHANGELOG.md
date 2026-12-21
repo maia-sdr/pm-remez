@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-21
+
+### Changed
+
+- Updated dependencies to fix a security advisory for soupsieve.
+- Switched arm64 MacOS CI to macos-15, since macos-14 is no longer available.
+
+### Fixed
+
+- Integration test failures with num-bigfloat due to FFT rounding.
+- CI runs with netlib-system in Ubuntu 26.04.
+
 ## [0.4.1] - 2026-10-25
 
 ### Changed
@@ -170,7 +182,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - First release of pm-remez.
 
-[unreleased]: https://github.com/maia-sdr/pm-remez/compare/v0.4.1...HEAD
+[unreleased]: https://github.com/maia-sdr/pm-remez/compare/v0.4.2...HEAD
+[0.4.2]: https://github.com/maia-sdr/pm-remez/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/maia-sdr/pm-remez/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/maia-sdr/pm-remez/compare/v0.3.5...v0.4.0
 [0.3.5]: https://github.com/maia-sdr/pm-remez/compare/v0.3.4...v0.3.5
