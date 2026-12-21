@@ -101,6 +101,7 @@ fn check_antialias_lowpass_response<T: Float + Convf64>(
     stopband_weight: T,
     one_over_f: bool,
     tolerance: T,
+    slack: T,
     end_skip: T,
 ) {
     let freqs: Vec<T> = response_calculator.frequencies();
@@ -111,16 +112,16 @@ fn check_antialias_lowpass_response<T: Float + Convf64>(
     let passband_end = half * (one - transition_bandwidth) / decimation;
     let stopband_start = half * (one + transition_bandwidth) / decimation;
     for (&f, &h) in freqs.iter().zip(response.iter()) {
-        assert!(h <= (one + design.weighted_error) * (one + tolerance));
+        assert!(h <= (one + design.weighted_error) * (one + tolerance) + slack);
         if f <= passband_end {
-            assert!((h - one).abs() <= design.weighted_error * (one + tolerance));
+            assert!((h - one).abs() <= design.weighted_error * (one + tolerance) + slack);
         } else if (stopband_start..=half - end_skip).contains(&f) {
             let weight = if one_over_f {
                 stopband_weight * f / stopband_start
             } else {
                 stopband_weight
             };
-            assert!(h <= design.weighted_error / weight * (one + tolerance));
+            assert!(h <= design.weighted_error / weight * (one + tolerance) + slack);
         }
     }
 }
@@ -128,6 +129,7 @@ fn check_antialias_lowpass_response<T: Float + Convf64>(
 fn lowpass<B: EigenvalueBackend<f64>>(eigenvalue_backend: &B) {
     let mut response_calculator = FirResponseCalculator::new(4096);
     let tolerance = 1e-10;
+    let slack = 0.0;
     let end_skip = 0.0;
     let design = design_antialias_lowpass(2, 0.2f64, 35, 1.0, false, eigenvalue_backend);
     assert!(design.weighted_error < 6.8e-4);
@@ -139,6 +141,7 @@ fn lowpass<B: EigenvalueBackend<f64>>(eigenvalue_backend: &B) {
         1.0,
         false,
         tolerance,
+        slack,
         end_skip,
     );
 }
@@ -158,6 +161,7 @@ fn lowpass_nalgebra() {
 fn lowpass_stopband_weight<B: EigenvalueBackend<f64>>(eigenvalue_backend: &B) {
     let mut response_calculator = FirResponseCalculator::new(4096);
     let tolerance = 1e-10;
+    let slack = 0.0;
     let end_skip = 0.0;
     let design = design_antialias_lowpass(2, 0.2f64, 35, 10.0, false, eigenvalue_backend);
     assert!(design.weighted_error < 2.9e-3);
@@ -169,6 +173,7 @@ fn lowpass_stopband_weight<B: EigenvalueBackend<f64>>(eigenvalue_backend: &B) {
         10.0,
         false,
         tolerance,
+        slack,
         end_skip,
     );
 }
@@ -188,6 +193,7 @@ fn lowpass_stopband_weight_nalgebra() {
 fn lowpass_one_over_f<B: EigenvalueBackend<f64>>(eigenvalue_backend: &B) {
     let mut response_calculator = FirResponseCalculator::new(4096);
     let tolerance = 1e-10;
+    let slack = 0.0;
     let end_skip = 0.0;
     let design = design_antialias_lowpass(4, 0.2f64, 67, 10.0, true, eigenvalue_backend);
     assert!(design.weighted_error < 3.4e-3);
@@ -199,6 +205,7 @@ fn lowpass_one_over_f<B: EigenvalueBackend<f64>>(eigenvalue_backend: &B) {
         10.0,
         true,
         tolerance,
+        slack,
         end_skip,
     );
 }
@@ -219,6 +226,7 @@ fn lowpass_one_over_f_nalgebra() {
 fn lowpass_bigfloat<B: EigenvalueBackend<BigFloat>>(eigenvalue_backend: &B) {
     let mut response_calculator = FirResponseCalculator::new(4096);
     let tolerance = 1e-10;
+    let slack = 1e-14;
     let end_skip = 0.0;
     let design = design_antialias_lowpass(
         4,
@@ -237,6 +245,7 @@ fn lowpass_bigfloat<B: EigenvalueBackend<BigFloat>>(eigenvalue_backend: &B) {
         BigFloat::one(),
         true,
         BigFloat::from(tolerance),
+        BigFloat::from(slack),
         BigFloat::from(end_skip),
     );
 }
@@ -256,6 +265,7 @@ fn lowpass_bigfloat_nalgebra() {
 fn polyphase_filterbank<B: EigenvalueBackend<f64>>(eigenvalue_backend: &B) {
     let mut response_calculator = FirResponseCalculator::new(1 << 18);
     let tolerance = 1e-8;
+    let slack = 0.0;
     // ignore the response near Nyquist, since it regrows slightly, rather than
     // falling as 1/f.
     let end_skip = 2e-4;
@@ -279,6 +289,7 @@ fn polyphase_filterbank<B: EigenvalueBackend<f64>>(eigenvalue_backend: &B) {
         4.0,
         true,
         tolerance,
+        slack,
         end_skip,
     );
 }

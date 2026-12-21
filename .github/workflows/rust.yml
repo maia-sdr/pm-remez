@@ -39,7 +39,8 @@ jobs:
       if: matrix.lapack == 'lapack-backend,netlib-system'
       run: |
         sudo apt-get update
-        sudo apt-get install libatlas-base-dev
+        sudo apt-get install libblas-dev liblapack-dev gfortran
+        sudo ln -s libblas.so /usr/lib/x86_64-linux-gnu/libcblas.so
     - name: Install Intel MKL
       if: matrix.lapack == 'lapack-backend,intel-mkl-system'
       run: |
