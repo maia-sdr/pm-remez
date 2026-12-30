@@ -22,7 +22,7 @@ contourpy==1.4.0
     # via matplotlib
 cycler==0.12.1
     # via matplotlib
-docutils==0.23.1
+docutils==0.23.2
     # via
     #   pydata-sphinx-theme
     #   sphinx
@@ -30,7 +30,7 @@ fonttools==4.69.1
     # via matplotlib
 idna==3.22
     # via requests
-imagesize==2.0.1
+imagesize==2.0.2
     # via sphinx
 jinja2==3.1.6
     # via
@@ -42,7 +42,7 @@ markupsafe==3.0.4
     # via jinja2
 matplotlib==3.11.2
     # via -r requirements.in
-numpy==2.5.5
+numpy==2.6.0
     # via
     #   -r requirements.in
     #   contourpy
@@ -56,9 +56,9 @@ packaging==26.4
     #   sphinx
 pillow==13.0.0
     # via matplotlib
-pydata-sphinx-theme==0.25.0
+pydata-sphinx-theme==0.26.0
     # via -r requirements.in
-pygments==2.21.0
+pygments==2.21.1
     # via
     #   accessible-pygments
     #   pydata-sphinx-theme
@@ -77,7 +77,7 @@ scipy==1.18.1
     # via -r requirements.in
 snowballstemmer==3.2.1
     # via sphinx
-soupsieve==4.1.5
+soupsieve==4.1.6
     # via beautifulsoup4
 sphinx==9.2.0
     # via
